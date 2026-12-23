@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بابليون شات | Babylon Chat - تجربة دردشة عربية استثنائية</title>
+    <title>بابليون شات | Babylon Chat</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -11,14 +11,12 @@
         :root {
             --bg-main: #0b0c10;
             --bg-card: #12141a;
-            --bg-card-hover: #181b24;
             --gold-primary: #d4af37;
             --gold-light: #f3d06b;
             --gold-dark: #a6821c;
             --text-main: #f5f6fa;
             --text-muted: #a4b0be;
             --border-gold: rgba(212, 175, 55, 0.25);
-            --glow-gold: rgba(212, 175, 55, 0.18);
         }
 
         * {
@@ -28,30 +26,27 @@
             font-family: 'Cairo', sans-serif;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             background-color: var(--bg-main);
             color: var(--text-main);
-            line-height: 1.7;
+            line-height: 1.75;
             overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 85% 60%, rgba(212, 175, 55, 0.06) 0%, transparent 45%);
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.11) 0%, transparent 42%),
+                radial-gradient(circle at 82% 65%, rgba(212, 175, 55, 0.07) 0%, transparent 45%);
         }
 
-        /* Navbar */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(11, 12, 16, 0.85);
+            background: rgba(11, 12, 16, 0.88);
             backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0.9rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -74,65 +69,53 @@
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             color: #0b0c10;
-            box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
         }
 
         .nav-brand span {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
-            letter-spacing: 0.5px;
         }
 
         .nav-links {
             display: flex;
-            gap: 24px;
+            gap: 22px;
             align-items: center;
         }
 
         .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s;
+            font-weight: 700;
             font-size: 0.95rem;
+            transition: color 0.25s;
         }
 
-        .nav-links a:hover {
-            color: var(--gold-light);
-        }
+        .nav-links a:hover { color: var(--gold-light); }
 
         .btn-gold-sm {
-            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
             color: #0b0c10 !important;
-            padding: 0.5rem 1.25rem;
-            border-radius: 50px;
+            padding: 0.55rem 1.3rem;
+            border-radius: 999px;
             font-weight: 800 !important;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-            transition: transform 0.2s, box-shadow 0.2s !important;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.32);
         }
 
-        .btn-gold-sm:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
-        }
-
-        /* Hero Section */
         .hero {
-            min-height: 100vh;
-            padding: 130px 5% 80px;
+            min-height: 95vh;
+            padding: 130px 5% 70px;
+            max-width: 1180px;
+            margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 50px;
-            max-width: 1280px;
-            margin: 0 auto;
+            gap: 48px;
         }
 
-        .hero-content {
-            flex: 1.2;
-        }
+        .hero-content { flex: 1.15; }
 
         .badge {
             display: inline-flex;
@@ -142,17 +125,17 @@
             border: 1px solid var(--border-gold);
             color: var(--gold-light);
             padding: 6px 16px;
-            border-radius: 50px;
-            font-size: 0.88rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
             font-weight: 700;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .hero h1 {
-            font-size: clamp(2.3rem, 4.5vw, 3.8rem);
+            font-size: clamp(2.3rem, 4.6vw, 3.7rem);
             font-weight: 900;
             line-height: 1.25;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .hero h1 span {
@@ -162,17 +145,16 @@
         }
 
         .hero p {
-            font-size: 1.15rem;
             color: var(--text-muted);
-            margin-bottom: 34px;
+            font-size: 1.12rem;
             max-width: 580px;
+            margin-bottom: 30px;
         }
 
         .hero-buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 16px;
-            align-items: center;
+            gap: 14px;
         }
 
         .btn-primary {
@@ -182,18 +164,15 @@
             background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
             color: #0b0c10;
             text-decoration: none;
-            padding: 15px 32px;
+            padding: 15px 30px;
             border-radius: 14px;
-            font-size: 1.08rem;
+            font-size: 1.06rem;
             font-weight: 800;
             box-shadow: 0 10px 28px rgba(212, 175, 55, 0.35);
-            transition: transform 0.25s, box-shadow 0.25s;
+            transition: transform 0.25s;
         }
 
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 36px rgba(212, 175, 55, 0.5);
-        }
+        .btn-primary:hover { transform: translateY(-2px); }
 
         .btn-secondary {
             display: inline-flex;
@@ -203,382 +182,166 @@
             border: 1px solid var(--border-gold);
             color: var(--text-main);
             text-decoration: none;
-            padding: 15px 28px;
+            padding: 15px 26px;
             border-radius: 14px;
-            font-size: 1.02rem;
+            font-size: 1rem;
             font-weight: 700;
-            transition: background 0.25s, transform 0.25s;
+            transition: transform 0.25s;
         }
 
-        .btn-secondary:hover {
-            background: var(--bg-card-hover);
-            transform: translateY(-3px);
-        }
+        .btn-secondary:hover { transform: translateY(-2px); }
 
         .install-hint {
-            margin-top: 16px;
-            font-size: 0.88rem;
-            color: #7f8c8d;
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: #8c96a4;
         }
 
-        /* Phone Mockup */
-        .hero-visual {
+        .showcase-card {
             flex: 0.85;
-            display: flex;
-            justify-content: center;
-            position: relative;
+            background: linear-gradient(160deg, #151822, #0e1017);
+            border: 1px solid var(--border-gold);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(212, 175, 55, 0.14);
         }
 
-        .phone-frame {
-            width: 300px;
-            height: 600px;
-            background: #0d0f14;
-            border-radius: 40px;
-            border: 6px solid #222633;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 175, 55, 0.15);
-            position: relative;
-            overflow: hidden;
+        .showcase-top {
             display: flex;
-            flex-direction: column;
-        }
-
-        .phone-notch {
-            width: 120px;
-            height: 22px;
-            background: #222633;
-            border-bottom-left-radius: 14px;
-            border-bottom-right-radius: 14px;
-            margin: 0 auto;
-        }
-
-        .phone-header {
-            padding: 16px 18px 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            margin-bottom: 18px;
         }
 
-        .phone-title {
-            font-weight: 800;
-            color: var(--gold-light);
-            font-size: 1.05rem;
-        }
+        .showcase-top strong { color: var(--gold-light); font-size: 1.08rem; }
+        .live-pill { color: #2ecc71; font-size: 0.85rem; font-weight: 700; }
 
-        .phone-chat-body {
-            flex: 1;
-            padding: 18px 14px;
+        .chat-preview {
             display: flex;
             flex-direction: column;
             gap: 12px;
-            overflow: hidden;
         }
 
-        .msg {
-            max-width: 82%;
-            padding: 10px 14px;
+        .bubble {
+            padding: 11px 15px;
             border-radius: 16px;
-            font-size: 0.85rem;
-            line-height: 1.5;
+            font-size: 0.92rem;
+            max-width: 88%;
         }
 
-        .msg-in {
-            background: #1a1e28;
-            color: #eef1f5;
+        .bubble-in {
+            background: #1b1f2b;
             align-self: flex-start;
-            border-bottom-right-radius: 4px;
         }
 
-        .msg-out {
+        .bubble-out {
             background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
             color: #0b0c10;
             font-weight: 700;
             align-self: flex-end;
-            border-bottom-left-radius: 4px;
         }
 
-        .floating-bubble-demo {
-            position: absolute;
-            top: 90px;
-            left: -25px;
-            background: #141720;
-            border: 1.5px solid var(--gold-primary);
-            border-radius: 50px;
-            padding: 10px 16px;
+        .sfg-strip {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.35);
-            animation: float 3.5s ease-in-out infinite;
+            gap: 8px;
+            font-size: 1.45rem;
         }
 
-        .pulse-dot {
-            width: 10px;
-            height: 10px;
-            background: #2ecc71;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #2ecc71;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* Section Common */
         section {
-            padding: 90px 5%;
-            max-width: 1280px;
+            padding: 80px 5%;
+            max-width: 1180px;
             margin: 0 auto;
         }
 
-        .section-header {
+        .section-title {
             text-align: center;
-            margin-bottom: 56px;
+            margin-bottom: 48px;
         }
 
-        .section-header h2 {
-            font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+        .section-title h2 {
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 span { color: var(--gold-light); }
+        .section-title p { color: var(--text-muted); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 26px;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-4px);
+        }
+
+        .card .icon { font-size: 1.8rem; margin-bottom: 12px; }
+        .card h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 8px; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .cta-box {
+            text-align: center;
+            background: linear-gradient(145deg, #151822, #0d0f15);
+            border: 1px solid var(--border-gold);
+            border-radius: 28px;
+            padding: 52px 24px;
+            margin-top: 20px;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(1.75rem, 3vw, 2.4rem);
             font-weight: 900;
             margin-bottom: 12px;
         }
 
-        .section-header h2 span {
-            color: var(--gold-light);
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 650px;
-            margin: 0 auto;
-        }
-
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 24px;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 20px;
-            padding: 28px;
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--border-gold);
-            box-shadow: 0 12px 30px var(--glow-gold);
-        }
-
-        .feature-icon {
-            width: 52px;
-            height: 52px;
-            background: rgba(212, 175, 55, 0.12);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            margin-bottom: 18px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.25rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
-
-        .feature-card p {
-            color: var(--text-muted);
-            font-size: 0.96rem;
-        }
-
-        /* SFG / Emojis Interactive Section */
-        .sfg-section {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 28px;
-            padding: 50px 32px;
-            margin: 40px auto;
-            max-width: 1200px;
-        }
-
-        .sfg-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 16px;
-            margin-top: 32px;
-        }
-
-        .sfg-item {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 18px 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.25s;
-        }
-
-        .sfg-item:hover {
-            border-color: var(--gold-primary);
-            background: rgba(212, 175, 55, 0.08);
-            transform: scale(1.04);
-        }
-
-        .sfg-emoji {
-            font-size: 2.2rem;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .sfg-label {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--gold-light);
-        }
-
-        .sfg-copy-hint {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-            display: block;
-        }
-
-        #toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
-            color: #0b0c10;
-            padding: 12px 28px;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
-            opacity: 0;
-            transition: all 0.35s ease;
-            z-index: 2000;
-        }
-
-        #toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-
-        /* Steps */
-        .steps-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-        }
-
-        .step-box {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 18px;
-            padding: 26px;
-            position: relative;
-        }
-
-        .step-num {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
-            color: #0b0c10;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 14px;
-        }
-
-        .step-box h4 {
-            font-size: 1.12rem;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .step-box p {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-        }
-
-        /* CTA Box */
-        .cta-box {
-            text-align: center;
-            background: linear-gradient(145deg, #151821, #0e1016);
-            border: 1px solid var(--border-gold);
-            border-radius: 28px;
-            padding: 60px 28px;
-            margin-top: 40px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-
-        .cta-box h2 {
-            font-size: clamp(1.8rem, 3vw, 2.5rem);
-            font-weight: 900;
-            margin-bottom: 14px;
-        }
-
         .cta-box p {
             color: var(--text-muted);
-            margin-bottom: 28px;
-            font-size: 1.05rem;
+            margin-bottom: 24px;
         }
 
-        /* Footer */
         footer {
             text-align: center;
-            padding: 40px 5%;
+            padding: 36px 5%;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
             color: var(--text-muted);
             font-size: 0.92rem;
         }
 
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin-bottom: 16px;
-        }
-
-        .footer-links a {
+        footer a {
             color: var(--gold-light);
             text-decoration: none;
             font-weight: 700;
+            margin: 0 10px;
         }
 
-        /* Responsive */
         @media (max-width: 900px) {
             .hero {
                 flex-direction: column;
                 text-align: center;
-                padding-top: 110px;
+                padding-top: 112px;
             }
-            .hero p {
-                margin: 0 auto 30px;
-            }
-            .hero-buttons {
-                justify-content: center;
-            }
-            .nav-links a:not(.btn-gold-sm) {
-                display: none;
-            }
-            .floating-bubble-demo {
-                left: 50%;
-                transform: translateX(-50%);
-                top: -20px;
-            }
+            .hero p { margin: 0 auto 28px; }
+            .hero-buttons { justify-content: center; }
+            .nav-links a:not(.btn-gold-sm) { display: none; }
+            .showcase-card { width: 100%; max-width: 420px; }
         }
     </style>
 </head>
@@ -591,9 +354,8 @@
         </a>
         <div class="nav-links">
             <a href="#features">المميزات</a>
-            <a href="#sfg">رموز SFG</a>
-            <a href="#install">طريقة التثبيت</a>
-            <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/BabylonChat.apk" class="btn-gold-sm">تحميل v208</a>
+            <a href="#install">التثبيت</a>
+            <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/Babylon.apk" class="btn-gold-sm">تحميل v208</a>
         </div>
     </nav>
 
@@ -602,10 +364,10 @@
             <div class="badge">✨ الإصدار الرسمي v208 • أندرويد</div>
             <h1>تواصل بخصوصية وفخامة مع <span>بابليون شات</span></h1>
             <p>
-                دردشة عربية عصرية تعتمد على <strong>البريد الإلكتروني</strong> بدلاً من رقم الهاتف، مجموعات تصل إلى <strong>256 عضواً</strong>، رموز <strong>SFG</strong> وإيموجيات خاصة، وستوريات وتنبيهات فورية بتصميم داكن ذهبي مريح للعين.
+                دردشة عربية سريعة تعتمد على <strong>البريد الإلكتروني</strong> بدلاً من رقم الهاتف، مجموعات حتى <strong>256 عضواً</strong>، رموز <strong>SFG</strong> وإيموجيات خاصة، وستوريات وتنبيهات فورية بتصميم داكن ذهبي مريح للعين.
             </p>
             <div class="hero-buttons">
-                <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/BabylonChat.apk" class="btn-primary">
+                <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/Babylon.apk" class="btn-primary">
                     ⬇️ تحميل التطبيق مباشرة (APK)
                 </a>
                 <a href="https://www.tiktok.com/@babylon.chat" target="_blank" class="btn-secondary">
@@ -615,172 +377,109 @@
             <div class="install-hint">حجم خفيف • تثبيت مباشر • تحديثات تلقائية من داخل التطبيق</div>
         </div>
 
-        <div class="hero-visual">
-            <div class="floating-bubble-demo">
-                <span class="pulse-dot"></span>
-                <span style="font-size: 0.85rem; font-weight: 700;">مكالمة نشطة • فقاعة عائمة</span>
+        <div class="showcase-card">
+            <div class="showcase-top">
+                <strong>Babylon Chat 👑</strong>
+                <span class="live-pill">● متصل</span>
             </div>
-            <div class="phone-frame">
-                <div class="phone-notch"></div>
-                <div class="phone-header">
-                    <span class="phone-title">Babylon Chat 👑</span>
-                    <span style="font-size: 0.8rem; color: #2ecc71;">● متصل</span>
-                </div>
-                <div class="phone-chat-body">
-                    <div class="msg msg-in">هلا! شفت التحديث الجديد v208؟ 😍</div>
-                    <div class="msg msg-out">إي والله! التسجيل بالإيميل صار أسهل بهواي بدون رقم هاتف 🔥</div>
-                    <div class="msg msg-in">ودخلت المجموعة برمز الدعوة بثانية وحدة 👑</div>
-                    <div class="msg msg-out">جرّب رموز SFG الجديدة بالمحادثة، شكلها يخبل ✨💎</div>
-                    <div class="msg msg-in">وننتظر الفقاعة العائمة للمكالمات، فد شي راقي! 📞</div>
-                </div>
+            <div class="chat-preview">
+                <div class="bubble bubble-in">هلا! شفت التحديث الجديد v208؟ 😍</div>
+                <div class="bubble bubble-out">إي والله! التسجيل بالإيميل أسهل بهواي بدون رقم هاتف 🔥</div>
+                <div class="bubble bubble-in">ودخلنا المجموعة برمز الدعوة بثانية وحدة 👑</div>
+                <div class="bubble bubble-out">رموز SFG والستوريات شكلها يخبل ✨💎</div>
+            </div>
+            <div class="sfg-strip" aria-label="رموز SFG">
+                <span>👑</span>
+                <span>🔥</span>
+                <span>💎</span>
+                <span>⚡</span>
+                <span>🌙</span>
+                <span>🛡️</span>
             </div>
         </div>
     </header>
 
     <section id="features">
-        <div class="section-header">
+        <div class="section-title">
             <h2>كل ما تحتاجه في <span>تطبيق واحد</span></h2>
-            <p>صُمم بابليون شات ليمنحك سرعة عالية، خصوصية حقيقية، وميزات تواصل متكاملة بعيداً عن التعقيد.</p>
+            <p>واجهة ذهبية داكنة، سرعة عالية، وميزات مصممة للتواصل اليومي بدون تعقيد.</p>
         </div>
 
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">📧</div>
+        <div class="grid">
+            <div class="card">
+                <div class="icon">📧</div>
                 <h3>دردشة بالإيميل بدون رقم هاتف</h3>
-                <p>سجّل دخولك وتواصل مع أصدقائك عبر بريدك الإلكتروني فقط — خصوصية أعلى وبدون الحاجة لمشاركة رقم هاتفك الشخصي مع أي شخص.</p>
+                <p>حسابك ودخولك عبر البريد الإلكتروني فقط، للحفاظ على خصوصية رقمك الشخصي.</p>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">👥</div>
+            <div class="card">
+                <div class="icon">👥</div>
                 <h3>مجموعات حتى 256 عضواً</h3>
-                <p>أنشئ مجموعتك الخاصة، شارك رمز الدعوة السريع لينضم الجميع بضغطة واحدة، وتحكّم بالإدارة والرسائل بسلاسة.</p>
+                <p>مجموعات نشطة مع انضمام سريع عبر رموز الدعوة وإدارة مريحة للأعضاء.</p>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">✨</div>
+            <div class="card">
+                <div class="icon">✨</div>
                 <h3>رموز SFG وإيموجيات خاصة</h3>
-                <p>عبّر عن أسلوبك بتشكيلة مميزة من رموز SFG والملصقات والإيموجيات الحصرية المصممة لتناسب ذوق المحادثات العربية.</p>
+                <p>تشكيلة رموز SFG وإيموجيات مميزة تضيف طابعاً مختلفاً للمحادثات والأسماء.</p>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">📞</div>
-                <h3>الفقاعة العائمة للمكالمات</h3>
-                <p>تحكم بمكالمتك (المايك، السبيكر، الإنهاء) من أي مكان داخل هاتفك عبر الفقاعة العائمة دون إغلاق ألعابك أو تطبيقاتك (قيد التطوير).</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">📸</div>
+            <div class="card">
+                <div class="icon">📸</div>
                 <h3>ستوريات وملفات شخصية</h3>
-                <p>شارك لحظاتك اليومية مع أصدقائك عبر القصص (Stories)، وخصّص ملفك الشخصي بالاسم والصورة بكل سهولة.</p>
+                <p>شارك يومياتك عبر الستوريات وخصّص صورتك واسمك بكل بساطة.</p>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🛡️</div>
-                <h3>حظر، خصوصية وإشعارات فورية</h3>
-                <p>نظام حظر مرن، رسائل وبث مباشر من المطوّر، وإشعارات فورية سريعة للمحادثات الفردية والجماعية لضمان عدم تفويت أي رسالة.</p>
+            <div class="card">
+                <div class="icon">🛡️</div>
+                <h3>حظر، بث مطوّر وإشعارات</h3>
+                <p>تحكم كامل بالخصوصية، رسائل وبث مباشر من المطوّر، وإشعارات فورية للمحادثات.</p>
             </div>
-        </div>
-    </section>
-
-    <section id="sfg">
-        <div class="sfg-section">
-            <div class="section-header" style="margin-bottom: 16px;">
-                <h2>معاينة <span>رموز SFG</span> والإيموجيات الخاصة</h2>
-                <p>اضغط على أي رمز بالأسفل لنسخه مباشرة واستخدامه في محادثاتك أو اسمك داخل بابليون شات.</p>
-            </div>
-
-            <div class="sfg-grid">
-                <div class="sfg-item" onclick="copySymbol('👑 SFG-KING')">
-                    <span class="sfg-emoji">👑</span>
-                    <span class="sfg-label">تاج بابل الذهبي</span>
-                    <span class="sfg-copy-hint">اضغط للنسخ</span>
-                </div>
-                <div class="sfg-item" onclick="copySymbol('🔥 SFG-FIRE')">
-                    <span class="sfg-emoji">🔥</span>
-                    <span class="sfg-label">لهب التفاعل</span>
-                    <span class="sfg-copy-hint">اضغط للنسخ</span>
-                </div>
-                <div class="sfg-item" onclick="copySymbol('💎 SFG-VIP')">
-                    <span class="sfg-emoji">💎</span>
-                    <span class="sfg-label">ماسة VIP</span>
-                    <span class="sfg-copy-hint">اضغط للنسخ</span>
-                </div>
-                <div class="sfg-item" onclick="copySymbol('⚡ SFG-FAST')">
-                    <span class="sfg-emoji">⚡</span>
-                    <span class="sfg-label">طاقة سريعة</span>
-                    <span class="sfg-copy-hint">اضغط للنسخ</span>
-                </div>
-                <div class="sfg-item" onclick="copySymbol('🌙 SFG-DARK')">
-                    <span class="sfg-emoji">🌙</span>
-                    <span class="sfg-label">الوضع الذهبي</span>
-                    <span class="sfg-copy-hint">اضغط للنسخ</span>
-                </div>
-                <div class="sfg-item" onclick="copySymbol('🛡️ SFG-SAFE')">
-                    <span class="sfg-emoji">🛡️</span>
-                    <span class="sfg-label">درع الخصوصية</span>
-                    <span class="sfg-copy-hint">اضغط للنسخ</span>
-                </div>
+            <div class="card">
+                <div class="icon">📞</div>
+                <h3>الفقاعة العائمة للمكالمات</h3>
+                <p>تحكم سريع بالمكالمات من فوق الشاشة أثناء التصفح أو اللعب (قيد التطوير).</p>
             </div>
         </div>
     </section>
 
     <section id="install">
-        <div class="section-header">
-            <h2>طريقة التثبيت في <span>3 خطوات</span></h2>
-            <p>عملية سريعة وآمنة لتشغيل بابليون شات على جهازك الأندرويد.</p>
+        <div class="section-title">
+            <h2>تثبيت سريع في <span>3 خطوات</span></h2>
+            <p>بدون متجر معقد — حمّل وثبّت مباشرة.</p>
         </div>
 
-        <div class="steps-container">
-            <div class="step-box">
-                <div class="step-num">1</div>
-                <h4>حمّل ملف الـ APK</h4>
-                <p>اضغط على زر التحميل بالأعلى ليبدأ تنزيل أحدث نسخة رسمية (<code>BabylonChat.apk - v208</code>).</p>
+        <div class="grid">
+            <div class="card">
+                <div class="icon">1️⃣</div>
+                <h3>حمّل Babylon.apk</h3>
+                <p>اضغط على زر التحميل واحفظ ملف الإصدار v208 على جهازك.</p>
             </div>
-            <div class="step-box">
-                <div class="step-num">2</div>
-                <h4>اسمح بالتثبيت</h4>
-                <p>افتح الملف بعد اكتمال التحميل، وإذا ظهر تنبيه الأندرويد فاختر «السماح بالتثبيت من هذا المصدر».</p>
+            <div class="card">
+                <div class="icon">2️⃣</div>
+                <h3>اسمح بالتثبيت</h3>
+                <p>افتح الملف ووافق على التثبيت من المتصفح أو مدير الملفات.</p>
             </div>
-            <div class="step-box">
-                <div class="step-num">3</div>
-                <h4>سجّل بإيميلك وانطلق</h4>
-                <p>أنشئ حسابك بالبريد الإلكتروني فقط بدون رقم هاتف، واستمتع بالمجموعات والستوريات والتحديثات القادمة.</p>
+            <div class="card">
+                <div class="icon">3️⃣</div>
+                <h3>سجّل بإيميلك</h3>
+                <p>ادخل بحسابك وابدأ الدردشة واستقبل التحديثات من داخل التطبيق.</p>
             </div>
         </div>
 
         <div class="cta-box">
             <h2>جاهز تجرّب <span>بابليون شات</span>؟</h2>
-            <p>انضم الآن إلى مجتمعنا وتابع التحديثات والمميزات الجديدة أولاً بأول.</p>
-            <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/BabylonChat.apk" class="btn-primary">
-                ⬇️ تحميل Babylon Chat v208
+            <p>حمّل النسخة الرسمية v208 وتابع التحديثات أولاً بأول.</p>
+            <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/Babylon.apk" class="btn-primary">
+                ⬇️ تحميل Babylon.apk (v208)
             </a>
         </div>
     </section>
 
     <footer>
-        <div class="footer-links">
+        <div>
             <a href="https://www.tiktok.com/@babylon.chat" target="_blank">تيك توك (@babylon.chat)</a>
             <a href="#features">المميزات</a>
             <a href="#install">التثبيت</a>
         </div>
-        <p>© 2026 بابليون شات (Babylon Chat) — جميع الحقوق محفوظة.</p>
+        <p style="margin-top: 10px;">© 2026 بابليون شات — جميع الحقوق محفوظة.</p>
     </footer>
 
-    <div id="toast">تم النسخ بنجاح!</div>
-
-    <script>
-        function copySymbol(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                const toast = document.getElementById('toast');
-                toast.textContent = 'تم نسخ: ' + text;
-                toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 2200);
-            }).catch(() => {
-                alert('تم اختيار الرمز: ' + text);
-            });
-        }
-    </script>
 </body>
 </html>
