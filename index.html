@@ -3,532 +3,507 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بابليون شات | Babylon Chat — تطبيق دردشة عربي فاخر</title>
-  <meta name="description" content="حمّل تطبيق بابليون شات (Babylon Chat) للأندرويد. دردشة بالإيميل بدون رقم هاتف، مجموعات تصل إلى 256 عضواً، رموز SFG وإيموجيات خاصة، تصميم داكن ذهبي فاخر." />
-  <meta name="theme-color" content="#0b0c10" />
-
-  <!-- خط عربي حديث من Google Fonts -->
+  <title>بابليون شات — Babylon Chat | الصفحة الرسمية والتحميل</title>
+  <meta name="description" content="الموقع الرسمي لتحميل ودعم تطبيق بابليون شات Babylon Chat لأندرويد — الإصدار v209." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#0b0c10',
-            surface: '#12141a',
-            surfaceLight: '#181b23',
-            gold: {
-              DEFAULT: '#d4af37',
-              light: '#f3d06b',
-              dark: '#9e7f1e',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* إعدادات أساسية وتأثيرات بصرية فاخرة */
+    :root {
+      --bg: #090a0e;
+      --surface: #12151c;
+      --surface-2: #181c26;
+      --gold: #d4af37;
+      --gold-bright: #f5d678;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --text: #f3f4f6;
+      --muted: #a1a8b5;
+      --border: rgba(212, 175, 55, 0.24);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html {
       scroll-behavior: smooth;
-      font-family: 'Cairo', sans-serif;
-      background-color: #0b0c10;
-      color: #f4f4f5;
     }
 
     body {
-      overflow-x: hidden;
-      background-color: #0b0c10;
-      background-image:
-        radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 15% 45%, rgba(243, 208, 107, 0.06) 0%, transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.08) 0%, transparent 45%);
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(212, 175, 55, 0.16), transparent 42%),
+        radial-gradient(circle at 10% 90%, rgba(212, 175, 55, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
     }
 
-    /* تدرج النص الذهبي */
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #f3d06b 0%, #d4af37 50%, #b58d1b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    /* زر ذهبي بتوهج ناعم */
-    .btn-gold {
-      background: linear-gradient(135deg, #f3d06b 0%, #d4af37 55%, #b58d1b 100%);
-      color: #0b0c10;
-      box-shadow: 0 8px 28px rgba(212, 175, 55, 0.28);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-    }
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 34px rgba(212, 175, 55, 0.42);
-      filter: brightness(1.06);
-    }
-    .btn-gold:active {
-      transform: translateY(0);
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    /* بطاقات زجاجية داكنة */
-    .glass-card {
-      background: rgba(18, 20, 26, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.14);
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .glass-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(243, 208, 107, 0.4);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(212, 175, 55, 0.08);
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 10, 14, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    /* حركة الطفو لمجسم الهاتف والشعار */
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-    .animate-float {
-      animation: floatSoft 5.5s ease-in-out infinite;
-    }
-
-    /* نبض ناعم لنقطة الحالة */
-    @keyframes pulseGold {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(1.25); }
-    }
-    .animate-pulse-gold {
-      animation: pulseGold 2.2s ease-in-out infinite;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
     }
 
-    /* ظهور تدريجي عند التمرير */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    /* إطار الهاتف */
-    .phone-frame {
-      box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.75),
-        0 0 0 2px rgba(212, 175, 55, 0.35),
-        0 0 50px rgba(212, 175, 55, 0.14);
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #090a0e;
+      font-weight: 800;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--gold-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--gold-bright);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #090a0e;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .release-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .release-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .release-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #090a0e;
+      font-size: 36px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .meta-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .meta-box strong {
+      color: var(--gold-bright);
+      font-size: 14px;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 15px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
-<body class="font-cairo antialiased selection:bg-gold/30 selection:text-gold-light">
-
-  <!-- ==================== شريط التنقل العائم ==================== -->
-  <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
-    <nav class="max-w-6xl mx-auto glass-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between border border-gold/20 shadow-2xl">
-      <!-- الشعار والاسم -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center shadow-lg shadow-gold/25 ring-2 ring-gold/30 group-hover:scale-105 transition-transform">
-          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M6.5 4h6.8c2.6 0 4.4 1.5 4.4 3.8 0 1.6-.9 2.9-2.4 3.5 1.9.5 3.1 2 3.1 4 0 2.7-2.1 4.7-5.2 4.7H6.5V4zm4.1 6.3h2.1c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6h-2.1v3.2zm0 6.5h2.6c1.3 0 2.1-.7 2.1-1.9 0-1.1-.8-1.8-2.1-1.8h-2.6v3.7z"/>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <span class="block text-base sm:text-lg font-extrabold text-white tracking-tight">بابليون شات</span>
-          <span class="block text-[11px] font-medium text-gold-light/80 tracking-wide">Babylon Chat</span>
-        </div>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-badge">B</span>
+        <span class="brand-name">Babylon Chat</span>
       </a>
-
-      <!-- روابط سطح المكتب -->
-      <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-zinc-300">
-        <a href="#features" class="hover:text-gold-light transition-colors">المميزات</a>
-        <a href="#install" class="hover:text-gold-light transition-colors">طريقة التثبيت</a>
-        <a href="#community" class="hover:text-gold-light transition-colors">تيك توك</a>
-      </div>
-
-      <!-- زر التحميل السريع -->
-      <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/BabylonChat.apk" class="btn-gold rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold flex items-center gap-2 whitespace-nowrap">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        <span>تحميل APK</span>
-      </a>
-    </nav>
+      <nav class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#install">التثبيت</a>
+        <a href="#security">الأمان</a>
+        <a href="#faq">الأسئلة</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <!-- ==================== القسم الرئيسي (Hero) ==================== -->
-    <section class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-16 sm:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
-        <!-- النصوص والأزرار -->
-        <div class="lg:col-span-7 text-center lg:text-right space-y-6">
-          <!-- شارة الحالة -->
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface border border-gold/30 shadow-lg shadow-gold/5">
-            <span class="w-2.5 h-2.5 rounded-full bg-gold-light animate-pulse-gold"></span>
-            <span class="text-xs sm:text-sm font-bold text-gold-light">متاح الآن للأندرويد</span>
-          </div>
-
-          <!-- العنوان الرئيسي -->
-          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.28] text-white">
-            تواصل بأسلوب مختلف،
-            <br />
-            <span class="text-gold-gradient">أسرع وأكثر خصوصية</span>
-          </h1>
-
-          <!-- الوصف الفرعي -->
-          <p class="text-base sm:text-lg text-zinc-300/90 leading-relaxed max-w-xl mx-auto lg:mx-0">
-            تطبيق دردشة عربي بتصميم داكن ذهبي فاخر يعتمد على
-            <span class="text-gold-light font-bold">البريد الإلكتروني</span>
-            بدلاً من رقم الهاتف، مع مجموعات تصل إلى
-            <span class="text-gold-light font-bold">256 عضواً</span>
-            ورموز دعوة سريعة، وستوريات وتنبيهات فورية، وتشكيلة
-            <span class="text-gold-light font-bold">رموز SFG وإيموجيات خاصة</span>
-            تمنح محادثاتك طابعاً مختلفاً.
-          </p>
-
-          <!-- أزرار الإجراء -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-            <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/Babylon.apk" class="btn-gold w-full sm:w-auto rounded-2xl px-8 py-4 text-base font-extrabold flex items-center justify-center gap-3">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span>تحميل APK مباشر</span>
-            </a>
-
-            <a href="https://www.tiktok.com/@babylon.chat" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto rounded-2xl px-7 py-4 text-base font-bold text-zinc-200 bg-surface/90 border border-gold/25 hover:border-gold/60 hover:text-gold-light transition-all flex items-center justify-center gap-2">
-              <svg class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.13 15.7a6.34 6.34 0 0 0 10.82 4.48 6.27 6.27 0 0 0 1.86-4.48V8.81a8.26 8.26 0 0 0 4.84 1.56V6.93a4.82 4.82 0 0 1-1.06-.24z"/>
-              </svg>
-              <span>تابعنا على تيك توك</span>
-            </a>
-          </div>
-
-          <!-- ملاحظات سريعة أسفل الزر -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-zinc-400">
-            <span class="flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              آمن ومجاني 100%
-            </span>
-            <span class="flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              Android 5.0 فأعلى
-            </span>
-            <span class="flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-              تحديثات مباشرة داخل التطبيق
-            </span>
-          </div>
-        </div>
-
-        <!-- مجسم الهاتف (CSS-only Mockup) -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative animate-float w-full max-w-[295px] sm:max-w-[315px]">
-            <!-- هالة ضوئية ذهبية خلف الهاتف -->
-            <div class="absolute -inset-6 rounded-full bg-gold/15 blur-3xl -z-10"></div>
-
-            <!-- هيكل الهاتف -->
-            <div class="phone-frame rounded-[2.6rem] bg-[#0e1015] p-2.5 border border-gold/30">
-              <div class="rounded-[2.1rem] bg-obsidian overflow-hidden border border-white/5">
-                <!-- شريط الحالة -->
-                <div class="px-5 pt-3 pb-2 flex items-center justify-between text-[10px] text-zinc-400">
-                  <span>10:32</span>
-                  <div class="w-16 h-3.5 rounded-full bg-black border border-white/10"></div>
-                  <div class="flex items-center gap-1">
-                    <span class="w-3 h-2 rounded-sm bg-gold/80"></span>
-                  </div>
-                </div>
-
-                <!-- ترويسة الدردشة داخل التطبيق -->
-                <div class="px-4 py-3 bg-surface/90 border-b border-gold/15 flex items-center justify-between">
-                  <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-light to-gold-dark flex items-center justify-center text-obsidian font-black text-sm shadow">
-                      B
-                    </div>
-                    <div>
-                      <div class="text-xs font-extrabold text-white">مجلس بابليون</div>
-                      <div class="text-[10px] text-gold-light flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        128 عضواً · متصل الآن
-                      </div>
-                    </div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full bg-gold/15 text-gold-light text-[9px] font-bold border border-gold/25">مجموعة</span>
-                </div>
-
-                <!-- رسائل المحادثة التجريبية -->
-                <div class="p-3.5 space-y-2.5 min-h-[260px] bg-gradient-to-b from-obsidian via-[#0f1117] to-obsidian">
-                  <div class="max-w-[82%] bg-surfaceLight border border-white/5 rounded-2xl rounded-tr-sm px-3 py-2 text-[11px] text-zinc-200 leading-relaxed">
-                    <div class="text-[9px] font-bold text-gold-light mb-0.5">أحمد</div>
-                    هلا بالشباب! التصميم الذهبي بالتحديث الجديد طالع خيالي ✨
-                  </div>
-
-                  <div class="max-w-[82%] mr-auto bg-gradient-to-br from-gold/25 to-gold-dark/20 border border-gold/35 rounded-2xl rounded-tl-sm px-3 py-2 text-[11px] text-white leading-relaxed">
-                    حبيبي والله ❤️ والتسجيل بالإيميل بدون رقم هاتف مريح كلش ورموز SFG تخبل!
-                  </div>
-
-                  <div class="rounded-2xl bg-surface border border-gold/25 p-2.5 flex items-center justify-between">
-                    <div>
-                      <div class="text-[10px] font-bold text-white">رمز دعوة الكروب السريع</div>
-                      <div class="text-[9px] text-zinc-400">يصل إلى 256 عضواً</div>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-gold text-obsidian text-[9px] font-black">انضمام</span>
-                  </div>
-
-                  <div class="max-w-[86%] bg-surfaceLight/90 border border-gold/15 rounded-2xl rounded-tr-sm px-3 py-2 text-[10px] text-zinc-300 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-light flex items-center justify-center shrink-0">
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    </span>
-                    <span>الفقاعة العائمة للمكالمات قادمة قريباً!</span>
-                  </div>
-                </div>
-
-                <!-- شريط التنقل السفلي داخل التطبيق -->
-                <div class="px-3 py-2.5 bg-surface/95 border-t border-gold/15">
-                  <div class="grid grid-cols-3 gap-1.5 bg-obsidian/80 rounded-2xl p-1 border border-white/5 text-[9px] font-bold text-center">
-                    <div class="py-1.5 rounded-xl text-zinc-400">الملف الشخصي</div>
-                    <div class="py-1.5 rounded-xl bg-gold/20 text-gold-light border border-gold/30">المحادثات</div>
-                    <div class="py-1.5 rounded-xl text-zinc-400">الإعدادات</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== قسم المميزات (Features Grid) ==================== -->
-    <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-        <span class="text-xs font-bold text-gold-light tracking-widest uppercase">لماذا بابليون شات؟</span>
-        <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
-          كل ما تحتاجه في تطبيق <span class="text-gold-gradient">واحد أنيق</span>
-        </h2>
-        <p class="text-sm sm:text-base text-zinc-400 mt-3">
-          صُمم بعناية ليعطيك سرعة في المحادثة، تحكماً كاملاً في الخصوصية، وتجربة سلسة تجمع المجموعات، الستوريات، والرموز الخاصة في واجهة واحدة مريحة للعين.
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">الإصدار الرسمي v209 متاح الآن</div>
+        <h1>تواصل أسرع وأوضح مع <span>بابليون شات</span></h1>
+        <p>
+          تطبيق مراسلة عربي بنكهة بابلية أصيلة يجمع بين المحادثات الفورية، المجموعات،
+          والمكالمات الصوتية المدمجة مع فقاعة تحكم عائمة فعّالة أثناء التصفح.
         </p>
+        <div class="cta-row">
+          <a
+            class="btn-primary"
+            href="https://github.com/ssoo224/Babylon-support/releases/download/v209/BabylonChat.apk"
+            download
+          >
+            تحميل BabylonChat.apk (v209)
+          </a>
+          <a class="btn-secondary" href="#install">طريقة التثبيت</a>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- ميزة 1 -->
-        <article class="glass-card rounded-3xl p-6 reveal">
-          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <aside class="release-card">
+        <div class="release-top">
+          <div class="release-logo">B</div>
+          <div>
+            <h2 style="font-size: 20px; color: var(--gold-bright);">Babylon Chat</h2>
+            <p style="color: var(--muted); font-size: 13.5px;">نسخة أندرويد الرسمية (Release)</p>
           </div>
-          <h3 class="text-lg font-extrabold text-white mb-2">دردشة بالإيميل بدون رقم هاتف</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            سجّل دخولك وابدأ التواصل ببريدك الإلكتروني فقط. لا حاجة لمشاركة رقم هاتفك الشخصي مع الغرباء أو داخل المجموعات، مما يمنحك حرية وخصوصية أكبر.
-          </p>
-        </article>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <small>رقم الإصدار</small>
+            <strong>v209</strong>
+          </div>
+          <div class="meta-box">
+            <small>حجم الملف</small>
+            <strong>67.8 MB</strong>
+          </div>
+          <div class="meta-box">
+            <small>اسم الملف</small>
+            <strong>BabylonChat.apk</strong>
+          </div>
+          <div class="meta-box">
+            <small>الحالة</small>
+            <strong>مفعّل ومستقر</strong>
+          </div>
+        </div>
+        <a
+          class="btn-primary"
+          style="width: 100%;"
+          href="https://github.com/ssoo224/Babylon-support/releases/download/v209/BabylonChat.apk"
+          download
+        >
+          تنزيل مباشر الآن
+        </a>
+      </aside>
+    </section>
 
-        <!-- ميزة 2 -->
-        <article class="glass-card rounded-3xl p-6 reveal">
-          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3 class="text-lg font-extrabold text-white mb-2">مجموعات قوية حتى 256 عضواً</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            انضم أو أنشئ مجموعات تضم حتى 256 عضواً مع رموز دعوة سريعة للانضمام بضغطة واحدة، وإدارة مريحة للأعضاء والمحادثات الفردية والجماعية.
-          </p>
+    <section id="features">
+      <h2 class="section-title">المميزات الحالية في التطبيق</h2>
+      <p class="section-sub">كل المزايا التالية موجودة ومفعّلة داخل نسخة v209.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>محادثات ومجموعات</h3>
+          <p>دردشات فورية، تثبيت محادثات مهمة، مجموعات، وتنظيم واضح مع تبويب غير المقروءة.</p>
         </article>
-
-        <!-- ميزة 3 -->
-        <article class="glass-card rounded-3xl p-6 reveal">
-          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <h3 class="text-lg font-extrabold text-white mb-2">رموز SFG وإيموجيات خاصة</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            استمتع برموز SFG وإيموجيات مميزة غير تقليدية تضفي طابعاً أنيقاً وفريداً على رسائلك وأسماء المحادثات داخل بابليون شات.
-          </p>
+        <article class="card">
+          <h3>مكالمات صوتية مدمجة</h3>
+          <p>إجراء واستقبال المكالمات الصوتية مع تحكم مباشر بالكتم والسماعة والإنهاء من الشاشة أو الإشعار.</p>
         </article>
-
-        <!-- ميزة 4 -->
-        <article class="glass-card rounded-3xl p-6 reveal">
-          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-          </div>
-          <h3 class="text-lg font-extrabold text-white mb-2">تصميم داكن ذهبي فاخر</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            ثيم داكن ونهاري بلمسات ذهبية مريحة للعين وسلسة في الاستخدام على جميع أحجام الهواتف، ليبقى التصفح ممتعاً لساعات طويلة.
-          </p>
-        </article>
-
-        <!-- ميزة 5 -->
-        <article class="glass-card rounded-3xl p-6 reveal">
-          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3 class="text-lg font-extrabold text-white mb-2">خصوصية، حظر وبث المطوّر</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            تحكم كامل في الحظر والإشعارات وإعدادات الخصوصية لحماية حسابك، مع وصول سريع لرسائل وبث المطوّر لمتابعة كل جديد أولاً بأول.
-          </p>
-        </article>
-
-        <!-- ميزة 6 -->
-        <article class="glass-card rounded-3xl p-6 reveal relative overflow-hidden">
-          <span class="absolute top-4 left-4 px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-light text-[11px] font-bold border border-gold/30">قريباً</span>
-          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <h3 class="text-lg font-extrabold text-white mb-2">مكالمات بفقاعة عائمة</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            تواصل أثناء اللعب أو التصفح بسهولة تامة مع تحكم سريع بالسبيكر والمايك والإنهاء من فقاعة صغيرة عائمة فوق التطبيقات.
-          </p>
+        <article class="card">
+          <h3>فقاعة اتصال عائمة (CallBubble)</h3>
+          <p>تصغير المكالمة إلى فقاعة ذهبية قابلة للسحب للتحكم بالصوت والعودة السريعة إلى شاشة الاتصال.</p>
         </article>
       </div>
     </section>
 
-    <!-- ==================== قسم طريقة التثبيت (3 خطوات) ==================== -->
-    <section id="install" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-        <span class="text-xs font-bold text-gold-light tracking-widest uppercase">سهل وسريع</span>
-        <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
-          طريقة التثبيت في <span class="text-gold-gradient">3 خطوات</span>
-        </h2>
-        <p class="text-sm sm:text-base text-zinc-400 mt-3">
-          إذا جئت من تيك توك، اتبع هذه الخطوات البسيطة لتشغيل التطبيق خلال أقل من دقيقة.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="glass-card rounded-3xl p-6 text-center reveal">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-gold-light to-gold-dark text-obsidian font-black text-xl flex items-center justify-center shadow-lg shadow-gold/25 mb-4">
-            1
+    <section id="install">
+      <h2 class="section-title">خطوات التثبيت والترقية</h2>
+      <p class="section-sub">لتفادي أي مشاكل عند التحديث فوق إصدار سابق.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>حمّل ملف BabylonChat.apk</strong>
+            <p style="color: var(--muted); font-size: 14px;">اضغط زر التنزيل المباشر لإصدار v209 وانتظر اكتمال الملف.</p>
           </div>
-          <h3 class="text-base font-extrabold text-white mb-2">حمّل ملف التطبيق</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            اضغط على زر التحميل لحفظ ملف <span class="text-gold-light font-semibold" dir="ltr">Babylon.apk</span> على هاتفك.
-          </p>
         </div>
-
-        <div class="glass-card rounded-3xl p-6 text-center reveal">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-gold-light to-gold-dark text-obsidian font-black text-xl flex items-center justify-center shadow-lg shadow-gold/25 mb-4">
-            2
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>اسمح بالتثبيت من المتصفح</strong>
+            <p style="color: var(--muted); font-size: 14px;">إذا طلب أندرويد الإذن، فعّله للمتصفح ثم أكمل التثبيت أو الترقية.</p>
           </div>
-          <h3 class="text-base font-extrabold text-white mb-2">اسمح بالتثبيت</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            افتح الملف وفعّل خيار <span class="text-zinc-200 font-semibold">«التثبيت من مصادر غير معروفة»</span> إن طُلب منك.
-          </p>
         </div>
-
-        <div class="glass-card rounded-3xl p-6 text-center reveal">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-gold-light to-gold-dark text-obsidian font-black text-xl flex items-center justify-center shadow-lg shadow-gold/25 mb-4">
-            3
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>فعّل الأذونات المطلوبة للمكالمات</strong>
+            <p style="color: var(--muted); font-size: 14px;">اسمح بالمايكروفون والإشعارات، وإذا أردت الفقاعة العائمة فعّل «العرض فوق التطبيقات».</p>
           </div>
-          <h3 class="text-base font-extrabold text-white mb-2">سجّل بإيميلك وانطلق</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            أنشئ حسابك بالبريد الإلكتروني بدون رقم هاتف، وابدأ المحادثة والانضمام للمجموعات واستقبل التحديثات تلقائياً.
-          </p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== قسم مجتمع تيك توك والدعم ==================== -->
-    <section id="community" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <div class="glass-card rounded-[2rem] p-7 sm:p-12 border border-gold/30 relative overflow-hidden reveal text-center">
-        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-gold-light/10 blur-3xl pointer-events-none"></div>
-
-        <div class="relative z-10 max-w-2xl mx-auto space-y-5">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-obsidian border border-gold/35 flex items-center justify-center text-gold-light shadow-xl">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.13 15.7a6.34 6.34 0 0 0 10.82 4.48 6.27 6.27 0 0 0 1.86-4.48V8.81a8.26 8.26 0 0 0 4.84 1.56V6.93a4.82 4.82 0 0 1-1.06-.24z"/>
-            </svg>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-white">
-            تابع تطوير <span class="text-gold-gradient">بابليون شات</span> على تيك توك
-          </h2>
-          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
-            شاهد كواليس البناء أولاً بأول، صوّت على المميزات القادمة، وشاركنا رأيك مباشرة لتطوير التطبيق ليصبح أفضل كل يوم.
-          </p>
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="https://www.tiktok.com/@babylon.chat" target="_blank" rel="noopener noreferrer" class="btn-gold w-full sm:w-auto rounded-2xl px-8 py-3.5 text-sm sm:text-base font-extrabold inline-flex items-center justify-center gap-2">
-              <span>متابعة الحساب على تيك توك</span>
-            </a>
-            <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/Babylon.apk" class="w-full sm:w-auto rounded-2xl px-7 py-3.5 text-sm sm:text-base font-bold text-gold-light bg-obsidian/80 border border-gold/30 hover:border-gold/60 transition-all inline-flex items-center justify-center gap-2">
-              <span>تحميل التطبيق الآن</span>
-            </a>
-          </div>
-        </div>
+    <section id="security">
+      <h2 class="section-title">الأمان والاتصال</h2>
+      <p class="section-sub">ملاحظات مهمة حول التوزيع والتشغيل.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>اتصال مشفّر</h3>
+          <p>الاعتماد على اتصالات HTTPS الحديثة للبيانات والخدمات المرتبطة بالتطبيق.</p>
+        </article>
+        <article class="card">
+          <h3>توافق التوقيع</h3>
+          <p>الترقية فوق النسخ السابقة تتطلب بقاء نفس مفتاح التوقيع الرسمي للتطبيق.</p>
+        </article>
+        <article class="card">
+          <h3>إشعارات الطوارئ والتحديث</h3>
+          <p>في حال صدور تنبيه أمني أو إصدار أحدث، يُحدّث رابط التحميل الرسمي في هذه الصفحة.</p>
+        </article>
       </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title">أسئلة شائعة</h2>
+      <details>
+        <summary>ليش ما تظهر الفقاعة العائمة تلقائياً ببعض الأجهزة؟</summary>
+        <p>تأكد من منح إذن «العرض فوق التطبيقات»، وفي بعض أجهزة Xiaomi/Oppo قد تحتاج أيضاً إلى تفعيل «النوافذ المنبثقة في الخلفية»؛ ويبقى التحكم متاحاً من الإشعار.</p>
+      </details>
+      <details>
+        <summary>هل التثبيت يحذف رسائلي القديمة؟</summary>
+        <p>الترقية بنفس مفتاح التوقيع تحافظ على الحساب والبيانات السحابية، لكن يُنصح دائماً بالتأكد من مزامنة حسابك قبل التحديث.</p>
+      </details>
     </section>
   </main>
 
-  <!-- ==================== التذييل (Footer) ==================== -->
-  <footer class="border-t border-gold/15 bg-surface/60 mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-light to-gold-dark flex items-center justify-center text-obsidian font-black text-sm">
-          B
-        </div>
-        <div class="text-xs sm:text-sm text-zinc-400">
-          © 2026 <span class="text-zinc-200 font-bold">بابليون شات (Babylon Chat)</span>. جميع الحقوق محفوظة.
-        </div>
-      </div>
-
-      <div class="flex items-center gap-6 text-xs sm:text-sm font-semibold text-zinc-400">
-        <a href="https://github.com/ssoo224/Babylon-support/releases/download/v208/Babylon.apk" class="hover:text-gold-light transition-colors">التحميل</a>
-        <a href="#features" class="hover:text-gold-light transition-colors">المميزات</a>
-        <a href="#privacy" id="privacy-btn" class="hover:text-gold-light transition-colors">سياسة الخصوصية</a>
-      </div>
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <span>© 2026 Babylon Chat — جميع الحقوق محفوظة</span>
+      <a href="https://github.com/ssoo224/Babylon-support/releases/tag/v209" target="_blank" rel="noopener">صفحة الإصدار v209 على GitHub</a>
     </div>
   </footer>
-
-  <!-- رسالة إشعار أنيقة (Toast) -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-surfaceLight border border-gold/40 text-xs sm:text-sm font-bold text-gold-light shadow-2xl opacity-0 pointer-events-none transition-all duration-300 text-center max-w-[92vw]">
-    تُحفظ خصوصية المستخدمين داخل بابليون شات دون مشاركة أرقام الهواتف.
-  </div>
-
-  <!-- سكربت بسيط للتفاعل والظهور عند التمرير -->
-  <script>
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    revealEls.forEach((el) => observer.observe(el));
-
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.remove('opacity-0', 'pointer-events-none');
-      toast.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0', 'pointer-events-none');
-      }, 3600);
-    }
-
-    const privacyBtn = document.getElementById('privacy-btn');
-    if (privacyBtn) {
-      privacyBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        showToast('تُحفظ خصوصية المستخدمين داخل بابليون شات دون مشاركة أرقام الهواتف في المجموعات.');
-      });
-    }
-  </script>
 </body>
 </html>
